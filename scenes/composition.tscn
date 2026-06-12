@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://7avyl2mhorhi"]
+
+[ext_resource type="PackedScene" uid="uid://b3kdd51qwny7" path="res://scenes/player.tscn" id="1_lcmnc"]
+[ext_resource type="Texture2D" uid="uid://bbmtrrerlsk2r" path="res://assets/star.png" id="2_3oq03"]
+[ext_resource type="Script" uid="uid://b4squdemn70jn" path="res://scripts/star_without_composition.gd" id="2_6pyqb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6pyqb"]
+radius = 41.109608
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcmnc"]
+size = Vector2(1178, 17)
+
+[node name="Composition" type="Node2D" unique_id=1823850260]
+
+[node name="Star (Without Composition)" type="Area2D" parent="." unique_id=976730239]
+position = Vector2(849, 575)
+script = ExtResource("2_6pyqb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Star (Without Composition)" unique_id=1576114438]
+scale = Vector2(0.292, 0.292)
+texture = ExtResource("2_3oq03")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Star (Without Composition)" unique_id=280648554]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_6pyqb")
+
+[node name="Player" parent="." unique_id=1940407552 groups=["player"] instance=ExtResource("1_lcmnc")]
+position = Vector2(1050, 566)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1609472294]
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1863072066]
+offset_left = -16.0
+offset_top = 638.0
+offset_right = 1162.0
+offset_bottom = 655.0
+color = Color(0.16050771, 0.13822037, 3.6098065e-08, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1120358136]
+position = Vector2(573, 646.5)
+shape = SubResource("RectangleShape2D_lcmnc")
+
+[connection signal="body_entered" from="Star (Without Composition)" to="Star (Without Composition)" method="_on_body_entered"]
